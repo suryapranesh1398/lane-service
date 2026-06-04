@@ -1,0 +1,121 @@
+[
+  {
+    "_id": "lane-validation-required-fields",
+    "ruleId": "lane-validation-required-fields",
+    "module": "LANE",
+    "entityType": "Lane",
+    "ruleType": "VALIDATION",
+    "ruleName": "Validate Required Fields",
+    "description": "Ensure all required fields are present",
+    "enabled": true,
+    "priority": 1,
+    "condition": "true",
+    "action": "VALIDATE_REQUIRED",
+    "actionConfig": {
+      "fields": ["organization", "routeName", "originFacility", "destinationFacility"]
+    }
+  },
+  {
+    "_id": "lane-validation-location-criteria",
+    "ruleId": "lane-validation-location-criteria",
+    "module": "LANE",
+    "entityType": "Lane",
+    "ruleType": "VALIDATION",
+    "ruleName": "Validate Location Criteria",
+    "description": "Validate locationCriteria structure if present",
+    "enabled": true,
+    "priority": 2,
+    "condition": "payload.locationCriteria != null",
+    "action": "VALIDATE_STRUCTURE",
+    "actionConfig": {
+      "requiredFields": ["originType", "originValue", "destinationType", "destinationValue"]
+    }
+  },
+  {
+    "_id": "lane-validation-transit-options",
+    "ruleId": "lane-validation-transit-options",
+    "module": "LANE",
+    "entityType": "Lane",
+    "ruleType": "VALIDATION",
+    "ruleName": "Validate Transit Options",
+    "description": "Validate transit options array if present",
+    "enabled": true,
+    "priority": 3,
+    "condition": "payload.transitOptions != null && payload.transitOptions.size() > 0",
+    "action": "VALIDATE_ARRAY",
+    "actionConfig": {
+      "minSize": 1,
+      "elementRequiredFields": ["carrier", "transitTime"]
+    }
+  },
+  {
+    "_id": "lane-enrich-priority-default",
+    "ruleId": "lane-enrich-priority-default",
+    "module": "LANE",
+    "entityType": "Lane",
+    "ruleType": "ENRICHMENT",
+    "ruleName": "Set Default Priority",
+    "description": "Set priority to 5 if not specified",
+    "enabled": true,
+    "priority": 1,
+    "condition": "payload.priority == null",
+    "action": "SET_DEFAULT",
+    "actionConfig": {
+      "field": "priority",
+      "defaultValue": 5
+    }
+  },
+  {
+    "_id": "lane-enrich-effective-dates",
+    "ruleId": "lane-enrich-effective-dates",
+    "module": "LANE",
+    "entityType": "Lane",
+    "ruleType": "ENRICHMENT",
+    "ruleName": "Set Effective Date",
+    "description": "Set effectiveDate to current date if not specified",
+    "enabled": true,
+    "priority": 2,
+    "condition": "payload.effectiveDate == null",
+    "action": "SET_DATE",
+    "actionConfig": {
+      "field": "effectiveDate",
+      "value": "NOW"
+    }
+  },
+  {
+    "_id": "lane-event-emit-created",
+    "ruleId": "lane-event-emit-created",
+    "module": "LANE",
+    "entityType": "Lane",
+    "ruleType": "EVENT",
+    "ruleName": "Emit Lane Created Event",
+    "description": "Emit event when lane is created",
+    "enabled": true,
+    "priority": 1,
+    "condition": "payload._saveOperation == 'CREATED'",
+    "action": "EMIT_EVENT",
+    "actionConfig": {
+      "eventType": "LANE_CREATED",
+      "eventTopic": "lane.events",
+      "includeFields": ["id", "organization", "routeName", "originFacility", "destinationFacility", "isActive"]
+    }
+  },
+  {
+    "_id": "lane-event-emit-updated",
+    "ruleId": "lane-event-emit-updated",
+    "module": "LANE",
+    "entityType": "Lane",
+    "ruleType": "EVENT",
+    "ruleName": "Emit Lane Updated Event",
+    "description": "Emit event when lane is updated",
+    "enabled": true,
+    "priority": 2,
+    "condition": "payload._saveOperation == 'UPDATED' && payload._changed == true",
+    "action": "EMIT_EVENT",
+    "actionConfig": {
+      "eventType": "LANE_UPDATED",
+      "eventTopic": "lane.events",
+      "includeFields": ["id", "organization", "routeName", "_changedFields"]
+    }
+  }
+]

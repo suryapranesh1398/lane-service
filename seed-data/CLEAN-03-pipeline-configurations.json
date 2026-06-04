@@ -1,0 +1,68 @@
+[
+  {
+    "_id": "lane-standard-pipeline",
+    "pipelineId": "lane-standard-pipeline",
+    "module": "LANE",
+    "entityType": "Lane",
+    "description": "Standard lane processing pipeline",
+    "isDefault": true,
+    "enabled": true,
+    "stages": [
+      {
+        "order": 1,
+        "stageName": "INGEST",
+        "componentId": "lane-ingest",
+        "description": "Accept and queue lane payload",
+        "enabled": true,
+        "assignedRules": []
+      },
+      {
+        "order": 2,
+        "stageName": "VALIDATION",
+        "componentId": "lane-validate",
+        "description": "Validate lane data (metadata, business, rules)",
+        "enabled": true,
+        "assignedRules": [
+          "lane-validation-required-fields",
+          "lane-validation-location-criteria",
+          "lane-validation-transit-options"
+        ]
+      },
+      {
+        "order": 3,
+        "stageName": "ENRICHMENT",
+        "componentId": "lane-enrich",
+        "description": "Enrich lane data with computed fields",
+        "enabled": true,
+        "assignedRules": [
+          "lane-enrich-priority-default",
+          "lane-enrich-effective-dates"
+        ]
+      },
+      {
+        "order": 4,
+        "stageName": "PERSISTENCE",
+        "componentId": "lane-save",
+        "description": "Save lane to MongoDB with idempotency",
+        "enabled": true,
+        "assignedRules": []
+      },
+      {
+        "order": 5,
+        "stageName": "EVENT_EMISSION",
+        "componentId": "lane-event",
+        "description": "Emit domain events for lane changes",
+        "enabled": true,
+        "assignedRules": [
+          "lane-event-emit-created",
+          "lane-event-emit-updated"
+        ]
+      }
+    ],
+    "errorHandling": {
+      "maxRetries": 3,
+      "retryDelay": 5000,
+      "deadLetterQueue": "lane.dlq.queue"
+    }
+  }
+]

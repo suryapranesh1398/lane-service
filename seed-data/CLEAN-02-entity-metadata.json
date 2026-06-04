@@ -1,0 +1,441 @@
+[
+  {
+    "_id": "lane-entity-metadata",
+    "entityType": "Lane",
+    "module": "LANE",
+    "version": "2.0",
+    "description": "Lane entity metadata for facility-based geographic coverage routing. Supports ZIP_RANGE, STATE, COUNTRY, and POLYGON coverage types with embedded transit options.",
+    "collectionName": "lanes",
+    "modules": ["LANE", "ALLOCATION", "ORDER", "GRID"],
+    "identifierFields": ["facilityId", "priority", "organizationId"],
+    "indexes": {
+      "facility_active_priority_idx": {
+        "fields": { "facilityId": 1, "isActive": 1, "priority": 1 },
+        "unique": false
+      },
+      "unique_facility_priority_org": {
+        "fields": { "facilityId": 1, "priority": 1, "organizationId": 1 },
+        "unique": true
+      },
+      "idx_org_active": {
+        "fields": { "organizationId": 1, "isActive": 1 }
+      },
+      "idx_coverage_type": {
+        "fields": { "coverageType": 1, "isActive": 1 }
+      }
+    },
+    "fields": [
+      {
+        "name": "laneId",
+        "displayName": "Lane ID",
+        "description": "Unique identifier for the lane (auto-generated MongoDB ObjectId)",
+        "dataType": "string",
+        "required": false,
+        "unique": true,
+        "indexed": true,
+        "systemField": true,
+        "uiComponent": "text-input",
+        "displayOrder": 1
+      },
+      {
+        "name": "facilityId",
+        "displayName": "Facility ID",
+        "description": "Origin facility identifier (must exist and be active in facility-service)",
+        "dataType": "string",
+        "required": true,
+        "unique": false,
+        "indexed": true,
+        "systemField": false,
+        "minLength": 1,
+        "maxLength": 50,
+        "uiComponent": "text-input",
+        "displayOrder": 2
+      },
+      {
+        "name": "organizationId",
+        "displayName": "Organization ID",
+        "description": "Organization identifier",
+        "dataType": "string",
+        "required": true,
+        "unique": false,
+        "indexed": true,
+        "systemField": false,
+        "minLength": 1,
+        "maxLength": 50,
+        "uiComponent": "text-input",
+        "displayOrder": 3
+      },
+      {
+        "name": "priority",
+        "displayName": "Priority",
+        "description": "Lane priority (1-100, lower = higher priority). Composite unique key with facilityId + organizationId.",
+        "dataType": "integer",
+        "required": true,
+        "unique": false,
+        "indexed": true,
+        "systemField": false,
+        "minValue": 1,
+        "maxValue": 100,
+        "defaultValue": "10",
+        "uiComponent": "number-input",
+        "displayOrder": 4
+      },
+      {
+        "name": "coverageType",
+        "displayName": "Coverage Type",
+        "description": "Coverage type determines which geographic fields are required",
+        "dataType": "enum",
+        "required": true,
+        "unique": false,
+        "indexed": true,
+        "systemField": false,
+        "allowedValues": ["ZIP_RANGE", "STATE", "COUNTRY", "POLYGON"],
+        "uiComponent": "select",
+        "displayOrder": 5
+      },
+      {
+        "name": "isActive",
+        "displayName": "Is Active",
+        "description": "Whether the lane is active for routing. Inactive lanes are excluded from grid calculations.",
+        "dataType": "boolean",
+        "required": false,
+        "unique": false,
+        "indexed": true,
+        "systemField": false,
+        "defaultValue": "true",
+        "uiComponent": "toggle",
+        "displayOrder": 6
+      },
+      {
+        "name": "zipRangeStart",
+        "displayName": "ZIP Range Start",
+        "description": "Required when coverageType=ZIP_RANGE. Start of ZIP code range (inclusive).",
+        "dataType": "string",
+        "required": false,
+        "unique": false,
+        "indexed": false,
+        "systemField": false,
+        "pattern": "^[0-9]+$",
+        "minLength": 3,
+        "maxLength": 10,
+        "uiComponent": "text-input",
+        "placeholder": "e.g. 75000",
+        "displayOrder": 7,
+        "customProperties": { "applicableWhen": "coverageType=ZIP_RANGE" }
+      },
+      {
+        "name": "zipRangeEnd",
+        "displayName": "ZIP Range End",
+        "description": "Required when coverageType=ZIP_RANGE. End of ZIP code range (inclusive).",
+        "dataType": "string",
+        "required": false,
+        "unique": false,
+        "indexed": false,
+        "systemField": false,
+        "pattern": "^[0-9]+$",
+        "minLength": 3,
+        "maxLength": 10,
+        "uiComponent": "text-input",
+        "placeholder": "e.g. 75999",
+        "displayOrder": 8,
+        "customProperties": { "applicableWhen": "coverageType=ZIP_RANGE" }
+      },
+      {
+        "name": "zipPrefix",
+        "displayName": "ZIP Prefix",
+        "description": "Optional ZIP prefix for pattern-based matching (e.g. '75' matches 75000-75999).",
+        "dataType": "string",
+        "required": false,
+        "unique": false,
+        "indexed": false,
+        "systemField": false,
+        "pattern": "^[0-9]+$",
+        "maxLength": 5,
+        "uiComponent": "text-input",
+        "displayOrder": 9,
+        "customProperties": { "applicableWhen": "coverageType=ZIP_RANGE" }
+      },
+      {
+        "name": "state",
+        "displayName": "States",
+        "description": "Required when coverageType=STATE. List of 2-letter US state codes (ISO 3166-2).",
+        "dataType": "array",
+        "arrayItemType": "string",
+        "required": false,
+        "unique": false,
+        "indexed": false,
+        "systemField": false,
+        "uiComponent": "multi-select",
+        "displayOrder": 10,
+        "customProperties": { "applicableWhen": "coverageType=STATE", "pattern": "^[A-Z]{2}$" }
+      },
+      {
+        "name": "country",
+        "displayName": "Countries",
+        "description": "Required when coverageType=COUNTRY. List of 2-letter ISO country codes.",
+        "dataType": "array",
+        "arrayItemType": "string",
+        "required": false,
+        "unique": false,
+        "indexed": false,
+        "systemField": false,
+        "uiComponent": "multi-select",
+        "displayOrder": 11,
+        "customProperties": { "applicableWhen": "coverageType=COUNTRY|STATE", "pattern": "^[A-Z]{2}$" }
+      },
+      {
+        "name": "coveragePolygon",
+        "displayName": "Coverage Polygon",
+        "description": "Required when coverageType=POLYGON. GeoJSON Polygon with closed rings.",
+        "dataType": "object",
+        "required": false,
+        "unique": false,
+        "indexed": false,
+        "systemField": false,
+        "uiComponent": "geo-polygon-editor",
+        "displayOrder": 12,
+        "customProperties": { "applicableWhen": "coverageType=POLYGON", "geoType": "Polygon" }
+      },
+      {
+        "name": "location",
+        "displayName": "Origin Location",
+        "description": "GeoJSON Point for the facility origin [longitude, latitude]. Defaults to facility coordinates if omitted.",
+        "dataType": "object",
+        "required": false,
+        "unique": false,
+        "indexed": false,
+        "systemField": false,
+        "uiComponent": "geo-point-editor",
+        "displayOrder": 13,
+        "customProperties": { "geoType": "Point" }
+      },
+      {
+        "name": "maxDistanceMiles",
+        "displayName": "Max Distance (miles)",
+        "description": "Maximum delivery distance in miles from origin. Used with POLYGON coverage.",
+        "dataType": "decimal",
+        "required": false,
+        "unique": false,
+        "indexed": false,
+        "systemField": false,
+        "minValue": 0,
+        "uiComponent": "number-input",
+        "displayOrder": 14,
+        "customProperties": { "applicableWhen": "coverageType=POLYGON" }
+      },
+      {
+        "name": "transitOptions",
+        "displayName": "Transit Options",
+        "description": "Shipping transit options for this lane. At least one active option is required.",
+        "dataType": "array",
+        "arrayItemType": "object",
+        "required": true,
+        "unique": false,
+        "indexed": false,
+        "systemField": false,
+        "uiComponent": "embedded-list",
+        "displayOrder": 15,
+        "nestedFields": [
+          {
+            "name": "rank",
+            "displayName": "Rank",
+            "description": "Preference rank (lower = higher priority, must be unique within lane)",
+            "dataType": "integer",
+            "required": true,
+            "minValue": 1,
+            "uiComponent": "number-input",
+            "displayOrder": 1
+          },
+          {
+            "name": "transitCode",
+            "displayName": "Transit Code",
+            "description": "Unique 4-char uppercase alphanumeric code across all transit options globally",
+            "dataType": "string",
+            "required": true,
+            "unique": true,
+            "minLength": 4,
+            "maxLength": 4,
+            "pattern": "^[A-Z0-9]{4}$",
+            "uiComponent": "text-input",
+            "displayOrder": 2
+          },
+          {
+            "name": "carrier",
+            "displayName": "Carrier",
+            "description": "Shipping carrier",
+            "dataType": "enum",
+            "required": true,
+            "allowedValues": ["FEDEX", "UPS", "USPS", "DHL", "ONTRAC", "LASERSHIP", "LSO", "SPEEE", "GSO", "AMAZON", "VEHO", "SAIA", "XPOL", "RLCA", "ESTF", "ABFL", "YRCW", "ODFL", "COURIER", "CUSTOM"],
+            "uiComponent": "select",
+            "displayOrder": 3
+          },
+          {
+            "name": "serviceLevel",
+            "displayName": "Service Level",
+            "description": "Service level (e.g. GRND, ONE_DAY, TWO_DAY)",
+            "dataType": "enum",
+            "required": true,
+            "allowedValues": ["GRND", "ONE_DAY", "TWO_DAY", "THREE_DAY", "NDAY", "SAME_DAY", "OVERNIGHT", "EXPRESS", "PRIORITY", "FREIGHT"],
+            "uiComponent": "select",
+            "displayOrder": 4
+          },
+          {
+            "name": "transitDays",
+            "displayName": "Transit Days",
+            "description": "Expected business days for delivery",
+            "dataType": "integer",
+            "required": true,
+            "minValue": 1,
+            "uiComponent": "number-input",
+            "displayOrder": 5
+          },
+          {
+            "name": "cost",
+            "displayName": "Base Cost ($)",
+            "description": "Base shipping cost in USD",
+            "dataType": "decimal",
+            "required": true,
+            "minValue": 0.01,
+            "uiComponent": "number-input",
+            "displayOrder": 6
+          },
+          {
+            "name": "isActive",
+            "displayName": "Is Active",
+            "description": "Whether this transit option is active",
+            "dataType": "boolean",
+            "required": false,
+            "defaultValue": "true",
+            "uiComponent": "toggle",
+            "displayOrder": 7
+          },
+          {
+            "name": "costPerMile",
+            "displayName": "Cost Per Mile ($)",
+            "description": "Optional extra cost per mile (must be > 0 if provided)",
+            "dataType": "decimal",
+            "required": false,
+            "minValue": 0.001,
+            "uiComponent": "number-input",
+            "displayOrder": 8
+          },
+          {
+            "name": "costPerPound",
+            "displayName": "Cost Per Pound ($)",
+            "description": "Optional extra cost per pound (must be > 0 if provided)",
+            "dataType": "decimal",
+            "required": false,
+            "minValue": 0.001,
+            "uiComponent": "number-input",
+            "displayOrder": 9
+          }
+        ]
+      },
+      {
+        "name": "createdDate",
+        "displayName": "Created Date",
+        "description": "Timestamp when the lane was created (auto-set on insert, immutable)",
+        "dataType": "datetime",
+        "required": false,
+        "unique": false,
+        "indexed": false,
+        "systemField": true,
+        "uiComponent": "datetime-display",
+        "hidden": false,
+        "displayOrder": 16
+      },
+      {
+        "name": "lastUpdated",
+        "displayName": "Last Updated",
+        "description": "Timestamp when the lane was last modified (auto-set on save)",
+        "dataType": "datetime",
+        "required": false,
+        "unique": false,
+        "indexed": false,
+        "systemField": true,
+        "uiComponent": "datetime-display",
+        "displayOrder": 17
+      }
+    ],
+    "embeddedTypes": {
+      "TransitOption": {
+        "description": "Embedded shipping option within a lane. Each lane can have multiple transit options ranked by preference.",
+        "fields": [
+          { "fieldName": "rank", "fieldType": "Integer", "validationRules": ["NOT_NULL", "MIN:1"], "description": "Preference rank (lower = higher priority). Must be unique within a lane." },
+          { "fieldName": "transitCode", "fieldType": "String", "validationRules": ["NOT_NULL", "LENGTH:4", "PATTERN:^[A-Z0-9]{4}$", "UNIQUE_GLOBAL"], "description": "Unique 4-char uppercase alphanumeric identifier across ALL transit options in ALL lanes." },
+          { "fieldName": "carrier", "fieldType": "Enum", "allowedValues": ["FEDEX", "UPS", "USPS", "DHL", "ONTRAC", "LASERSHIP", "LSO", "SPEEE", "GSO", "AMAZON", "VEHO", "SAIA", "XPOL", "RLCA", "ESTF", "ABFL", "YRCW", "ODFL", "COURIER", "CUSTOM"], "validationRules": ["NOT_NULL", "NOT_EMPTY"], "description": "Shipping carrier. Must match Carrier enum." },
+          { "fieldName": "serviceLevel", "fieldType": "Enum", "allowedValues": ["GRND", "ONE_DAY", "TWO_DAY", "THREE_DAY", "NDAY", "SAME_DAY", "OVERNIGHT", "EXPRESS", "PRIORITY", "FREIGHT"], "validationRules": ["NOT_NULL", "NOT_EMPTY"], "description": "Service level. Must match ServiceLevel enum name or code." },
+          { "fieldName": "transitDays", "fieldType": "Integer", "validationRules": ["NOT_NULL", "MIN:1"], "description": "Expected business days for delivery." },
+          { "fieldName": "cost", "fieldType": "Double", "validationRules": ["NOT_NULL", "MIN:1"], "description": "Base shipping cost in USD." },
+          { "fieldName": "isActive", "fieldType": "Boolean", "defaultValue": true, "description": "Whether this transit option is active." },
+          { "fieldName": "costPerMile", "fieldType": "Double", "validationRules": ["MIN_EXCLUSIVE:0"], "description": "Optional extra cost per mile (must be > 0 if provided)." },
+          { "fieldName": "costPerPound", "fieldType": "Double", "validationRules": ["MIN_EXCLUSIVE:0"], "description": "Optional extra cost per pound (must be > 0 if provided)." }
+        ]
+      },
+      "GeoPoint": {
+        "description": "GeoJSON Point.",
+        "fields": [
+          { "fieldName": "type", "fieldType": "String", "defaultValue": "Point", "immutable": true },
+          { "fieldName": "coordinates", "fieldType": "Array<Double>", "validationRules": ["NOT_NULL", "SIZE:2"], "description": "[longitude, latitude]" }
+        ]
+      },
+      "GeoPolygon": {
+        "description": "GeoJSON Polygon.",
+        "fields": [
+          { "fieldName": "type", "fieldType": "String", "defaultValue": "Polygon", "immutable": true },
+          { "fieldName": "coordinates", "fieldType": "Array<Array<Array<Double>>>", "validationRules": ["NOT_NULL", "MIN_SIZE:1"], "description": "Array of rings. First ring is exterior. Each ring must be closed (first == last point). Coords are [lng, lat]." }
+        ]
+      }
+    },
+    "validationRules": {
+      "coverageFieldsRequired": {
+        "description": "Conditional required fields based on coverageType",
+        "rules": [
+          { "condition": "coverageType == 'ZIP_RANGE'", "requiredFields": ["zipRangeStart", "zipRangeEnd"], "alternativeFields": ["zipPrefix"], "message": "ZIP_RANGE coverage requires zipRangeStart + zipRangeEnd, or a zipPrefix" },
+          { "condition": "coverageType == 'STATE'", "requiredFields": ["state"], "message": "STATE coverage requires at least one state code" },
+          { "condition": "coverageType == 'COUNTRY'", "requiredFields": ["country"], "message": "COUNTRY coverage requires at least one country code" },
+          { "condition": "coverageType == 'POLYGON'", "requiredFields": ["coveragePolygon"], "message": "POLYGON coverage requires a valid GeoJSON coveragePolygon" }
+        ]
+      },
+      "transitCodeUnique": {
+        "description": "transitCode must be unique across ALL TransitOptions in ALL lanes globally",
+        "scope": "global",
+        "field": "transitOptions.transitCode",
+        "validationEndpoint": "/api/v1/lanes/transit-code/{transitCode}/exists"
+      },
+      "priorityUniquePerFacilityOrg": {
+        "description": "priority must be unique per facilityId + organizationId",
+        "scope": "document",
+        "fields": ["facilityId", "organizationId", "priority"],
+        "message": "A lane with this priority already exists for this facility and organization"
+      },
+      "rankUniquePerLane": {
+        "description": "transitOptions[].rank must be unique within a single lane",
+        "scope": "embedded",
+        "field": "transitOptions.rank",
+        "message": "Duplicate rank value within transitOptions"
+      }
+    },
+    "businessRules": {
+      "coverageEvaluation": "Lanes are evaluated in ascending priority order (1 = highest). First matching lane wins.",
+      "gridIntegration": "On LANE event, GridService recomputes LocationEligibilityGrid for the affected facilityId. Each coverageType populates a separate bucket in the grid.",
+      "transitSelection": "Grid stores best transit options by TIME (min transitDays) and COST (min cost) strategies per coverageType bucket.",
+      "inactiveHandling": "Setting isActive=false on a lane or transitOption excludes it from grid recalculation immediately."
+    },
+    "eventEmission": {
+      "onCreate": { "eventType": "LANE_CREATED", "payloadFields": ["laneId", "facilityId", "organizationId", "coverageType", "priority", "isActive", "transitOptions"] },
+      "onUpdate": { "eventType": "LANE_UPDATED", "payloadFields": ["laneId", "facilityId", "organizationId", "coverageType", "priority", "isActive", "transitOptions"] },
+      "onDeactivate": { "eventType": "LANE_DEACTIVATED", "payloadFields": ["laneId", "facilityId", "organizationId"] }
+    },
+    "apiEndpoints": {
+      "process": { "method": "POST", "path": "/api/v1/lanes/process", "description": "Create or update a lane (async pipeline processing with validation)" },
+      "getById": { "method": "GET", "path": "/api/v1/lanes/{laneId}", "description": "Get lane by laneId" },
+      "getByFacility": { "method": "GET", "path": "/api/v1/lanes/facility/{facilityId}", "description": "Get all lanes for a given facility" },
+      "fetchAll": { "method": "GET", "path": "/api/v1/lanes", "description": "Get all active lanes with pagination" },
+      "search": { "method": "POST", "path": "/api/v1/lanes/search", "description": "Search lanes by query, pagination, and projection" },
+      "transitCodeExists": { "method": "GET", "path": "/api/v1/lanes/transit-code/{transitCode}/exists", "description": "Check if a transitCode is already in use globally" }
+    },
+    "createdDate": "2026-01-15T08:00:00",
+    "lastModifiedDate": "2026-03-03T00:00:00"
+  }
+]

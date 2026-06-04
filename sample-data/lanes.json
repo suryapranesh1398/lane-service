@@ -1,0 +1,314 @@
+[
+  {
+    "facilityId": "DC001",
+    "priority": 1,
+    "isActive": true,
+    "coverageType": "ZIP_RANGE",
+    "zipRangeStart": "90000",
+    "zipRangeEnd": "90999",
+    "zipPrefix": "900",
+    "location": {
+      "type": "Point",
+      "coordinates": [-118.4, 34.1]
+    },
+    "maxDistanceMiles": 500.0,
+    "transitOptions": [
+      {
+        "rank": 1,
+        "carrier": "FEDEX",
+        "serviceLevel": "GROUND",
+        "transitDays": 5,
+        "cost": 8.99,
+        "isActive": true,
+        "costPerMile": 0.05,
+        "costPerPound": 0.10
+      },
+      {
+        "rank": 2,
+        "carrier": "UPS",
+        "serviceLevel": "GROUND",
+        "transitDays": 6,
+        "cost": 7.99,
+        "isActive": true,
+        "costPerMile": 0.04,
+        "costPerPound": 0.09
+      },
+      {
+        "rank": 3,
+        "carrier": "USPS",
+        "serviceLevel": "PRIORITY",
+        "transitDays": 3,
+        "cost": 12.99,
+        "isActive": true
+      }
+    ]
+  },
+  {
+    "facilityId": "DC002",
+    "priority": 2,
+    "isActive": true,
+    "coverageType": "STATE",
+    "state": ["CA", "NV", "OR"],
+    "country": ["US"],
+    "location": {
+      "type": "Point",
+      "coordinates": [-122.4, 37.7]
+    },
+    "maxDistanceMiles": 750.0,
+    "transitOptions": [
+      {
+        "rank": 1,
+        "carrier": "FEDEX",
+        "serviceLevel": "GROUND",
+        "transitDays": 4,
+        "cost": 9.99,
+        "isActive": true,
+        "costPerMile": 0.06
+      },
+      {
+        "rank": 2,
+        "carrier": "UPS",
+        "serviceLevel": "GROUND",
+        "transitDays": 5,
+        "cost": 8.99,
+        "isActive": true
+      }
+    ]
+  },
+  {
+    "facilityId": "DC003",
+    "priority": 3,
+    "isActive": true,
+    "coverageType": "STATE",
+    "state": ["GA", "FL", "NC", "SC"],
+    "country": ["US"],
+    "location": {
+      "type": "Point",
+      "coordinates": [-84.3, 33.7]
+    },
+    "maxDistanceMiles": 600.0,
+    "transitOptions": [
+      {
+        "rank": 1,
+        "carrier": "FEDEX",
+        "serviceLevel": "GROUND",
+        "transitDays": 3,
+        "cost": 7.49,
+        "isActive": true,
+        "costPerMile": 0.04,
+        "costPerPound": 0.08
+      },
+      {
+        "rank": 2,
+        "carrier": "UPS",
+        "serviceLevel": "GROUND",
+        "transitDays": 4,
+        "cost": 6.99,
+        "isActive": true,
+        "costPerPound": 0.07
+      },
+      {
+        "rank": 3,
+        "carrier": "USPS",
+        "serviceLevel": "PRIORITY",
+        "transitDays": 2,
+        "cost": 11.99,
+        "isActive": true
+      }
+    ]
+  },
+  {
+    "facilityId": "DC004",
+    "priority": 5,
+    "isActive": true,
+    "coverageType": "ZIP_RANGE",
+    "zipRangeStart": "10000",
+    "zipRangeEnd": "19999",
+    "zipPrefix": "1",
+    "location": {
+      "type": "Point",
+      "coordinates": [-74.0, 40.7]
+    },
+    "maxDistanceMiles": 400.0,
+    "transitOptions": [
+      {
+        "rank": 1,
+        "carrier": "FEDEX",
+        "serviceLevel": "EXPRESS",
+        "transitDays": 2,
+        "cost": 15.99,
+        "isActive": true,
+        "costPerMile": 0.08,
+        "costPerPound": 0.15
+      },
+      {
+        "rank": 2,
+        "carrier": "UPS",
+        "serviceLevel": "NEXT_DAY_AIR",
+        "transitDays": 1,
+        "cost": 24.99,
+        "isActive": true,
+        "costPerMile": 0.12,
+        "costPerPound": 0.20
+      }
+    ]
+  },
+  {
+    "facilityId": "DC005",
+    "priority": 10,
+    "isActive": true,
+    "coverageType": "POLYGON",
+    "coveragePolygon": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [-118.5, 34.0],
+          [-118.0, 34.0],
+          [-118.0, 34.5],
+          [-118.5, 34.5],
+          [-118.5, 34.0]
+        ]
+      ]
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [-118.25, 34.25]
+    },
+    "maxDistanceMiles": 300.0,
+    "transitOptions": [
+      {
+        "rank": 1,
+        "carrier": "LOCAL_COURIER",
+        "serviceLevel": "SAME_DAY",
+        "transitDays": 0,
+        "cost": 19.99,
+        "isActive": true,
+        "costPerMile": 0.15
+      },
+      {
+        "rank": 2,
+        "carrier": "FEDEX",
+        "serviceLevel": "OVERNIGHT",
+        "transitDays": 1,
+        "cost": 22.99,
+        "isActive": true,
+        "costPerMile": 0.10,
+        "costPerPound": 0.18
+      }
+    ]
+  }
+]
+      {
+        "time": 10,
+        "method": "GRND",
+        "carrierCode": "UPS",
+        "cost": 5.99,
+        "rank": 2
+      },
+      {
+        "time": 12,
+        "method": "GRND",
+        "carrierCode": "USPS",
+        "cost": 2.99,
+        "rank": 3
+      }
+    ]
+  },
+  {
+    "organization": "AMZN-South-Store-ABC",
+    "routeName": "ABC SOUTH US",
+    "priority": 4,
+    "catchAll": false,
+    "originCriteria": {
+      "type": "FACILITY_ID",
+      "values": ["ABC", "DEF"]
+    },
+    "destinationCriteria": {
+      "type": "STATE",
+      "values": ["GA", "FL", "NC"],
+      "country": "US"
+    },
+    "active": true,
+    "transitOptions": [
+      {
+        "time": 6,
+        "method": "GRND",
+        "carrierCode": "FEDG",
+        "cost": 5.99,
+        "rank": 1
+      },
+      {
+        "time": 8,
+        "method": "GRND",
+        "carrierCode": "UPS",
+        "cost": 4.99,
+        "rank": 2
+      }
+    ]
+  },
+  {
+    "organization": "AMZN-Postal Codes 1",
+    "routeName": "Postal Code US 1",
+    "priority": 5,
+    "catchAll": false,
+    "originCriteria": {
+      "type": "FACILITY_TYPE",
+      "values": ["DC", "Store"]
+    },
+    "destinationCriteria": {
+      "type": "POSTAL_CODE",
+      "postalCodeStart": "10000",
+      "postalCodeEnd": "99999",
+      "country": "US"
+    },
+    "active": true,
+    "transitOptions": [
+      {
+        "time": 10,
+        "method": "GRND",
+        "carrierCode": "FEDG",
+        "cost": 7.99,
+        "rank": 1
+      },
+      {
+        "time": 12,
+        "method": "GRND",
+        "carrierCode": "UPS",
+        "cost": 6.99,
+        "rank": 2
+      }
+    ]
+  },
+  {
+    "organization": "AMZN-Store to Store 1",
+    "routeName": "Store to Store 1",
+    "priority": 6,
+    "catchAll": false,
+    "originCriteria": {
+      "type": "FACILITY_TYPE",
+      "values": ["Store"]
+    },
+    "destinationCriteria": {
+      "type": "FACILITY_ID",
+      "values": ["XYZ", "POI"],
+      "country": "US"
+    },
+    "active": true,
+    "transitOptions": [
+      {
+        "time": 5,
+        "method": "GRND",
+        "carrierCode": "FEDG",
+        "cost": 4.99,
+        "rank": 1
+      },
+      {
+        "time": 7,
+        "method": "GRND",
+        "carrierCode": "UPS",
+        "cost": 3.99,
+        "rank": 2
+      }
+    ]
+  }
+]

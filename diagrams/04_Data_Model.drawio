@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="diag-1">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="10" value="Lane Service – Data Model" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="10" width="1250" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="Lane (MongoDB: lanes)
+────────────────────────────────
+id: ObjectId
+laneCode: String (unique/org)
+laneName: String
+laneType: LaneType
+  PICKING | PACKING | STORAGE
+  RECEIVING | SHIPPING
+  CROSS_DOCK | STAGING
+facilityCode: String (FK)
+organizationId: String
+status: LaneStatus
+  ACTIVE | INACTIVE | MAINTENANCE | FULL
+capacity: Integer
+currentLoad: Integer
+countryCode: String
+allTransitOptions: List&lt;TransitOption&gt;
+  [injected into eligibility grid]
+operationalHours: Map&lt;String,String&gt;
+_pipelineId: String
+_entityTrackingId: String
+createdAt: Instant
+updatedAt: Instant" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#1565C0;fontColor=#ffffff;strokeColor=#0D47A1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="480" height="620" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="LaneRequest (DTO)
+────────────────────────────────
+laneCode: String
+laneName: String
+laneType: String
+facilityCode: String
+organizationId: String
+status: String
+capacity: Integer
+countryCode: String
+additional: Map&lt;String,Object&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#00695C;fontColor=#ffffff;strokeColor=#004D40;" vertex="1" parent="1">
+          <mxGeometry x="580" y="60" width="360" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="TransitOption
+────────────────────────────────
+carrierId: String
+serviceLevel: String
+leadTimeDays: Integer
+cutoffTime: String
+eligibleZones: List&lt;String&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#2E7D32;fontColor=#ffffff;strokeColor=#1B5E20;" vertex="1" parent="1">
+          <mxGeometry x="580" y="360" width="360" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="LaneType (enum)
+────────────────────────────────
+PICKING
+PACKING
+STORAGE
+RECEIVING
+SHIPPING
+CROSS_DOCK
+STAGING" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#FF6F00;fontColor=#ffffff;strokeColor=#E65100;" vertex="1" parent="1">
+          <mxGeometry x="580" y="580" width="360" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="LaneStatus (enum)
+────────────────────────────────
+ACTIVE
+INACTIVE
+MAINTENANCE
+FULL" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#E65100;fontColor=#ffffff;strokeColor=#BF360C;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="60" width="320" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="EntityTracking
+────────────────────────────────
+entityType: LANE
+pipelineId: String
+currentStage: String
+status: IN_PROGRESS|COMPLETED|FAILED
+stageHistory: List&lt;StageEvent&gt;
+startedAt: Instant" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#4A148C;fontColor=#ffffff;strokeColor=#311B92;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="240" width="320" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="LocationEligibilityGrid
+(grid-service collection)
+────────────────────────────────
+facilityId: String
+laneId: String
+  [per lane document]
+allTransitOptions: [...]
+  [sourced from LaneEnrichment]" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#37474F;fontColor=#ffffff;strokeColor=#263238;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="500" width="320" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="Validation notes:
+• laneCode must be unique per organizationId
+• facilityCode must reference ACTIVE facility
+• capacity must be ≥ currentLoad
+• MAINTENANCE lanes blocked for new order routing" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#CFD8DC;fontColor=#263238;strokeColor=#90A4AE;" vertex="1" parent="1">
+          <mxGeometry x="40" y="720" width="480" height="120" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

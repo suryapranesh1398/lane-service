@@ -1,0 +1,77 @@
+[
+  {
+    "_id": "lane-ingest",
+    "componentId": "lane-ingest",
+    "componentType": "INGEST",
+    "module": "LANE",
+    "brokerType": "RABBITMQ",
+    "queueName": "lane.ingest.queue",
+    "enabled": true,
+    "description": "Lane Ingest Component - Entry point for lane pipeline processing",
+    "config": {
+      "maxRetries": 3,
+      "retryDelay": 5000,
+      "deadLetterQueue": "lane.dlq.queue"
+    }
+  },
+  {
+    "_id": "lane-validate",
+    "componentId": "lane-validate",
+    "componentType": "STAGE",
+    "module": "LANE",
+    "brokerType": "RABBITMQ",
+    "queueName": "lane.validation.queue",
+    "enabled": true,
+    "description": "Lane Validation Component - Schema, business, and rule-based validation",
+    "config": {
+      "validationLayers": ["METADATA", "BUSINESS", "RULE"],
+      "gracefulValidation": true,
+      "maxRetries": 2,
+      "retryDelay": 3000
+    }
+  },
+  {
+    "_id": "lane-enrich",
+    "componentId": "lane-enrich",
+    "componentType": "STAGE",
+    "module": "LANE",
+    "brokerType": "RABBITMQ",
+    "queueName": "lane.enrich.queue",
+    "enabled": true,
+    "description": "Lane Enrichment Component - Data enrichment via rule execution",
+    "config": {
+      "maxRetries": 2,
+      "retryDelay": 3000
+    }
+  },
+  {
+    "_id": "lane-save",
+    "componentId": "lane-save",
+    "componentType": "STAGE",
+    "module": "LANE",
+    "brokerType": "RABBITMQ",
+    "queueName": "lane.save.queue",
+    "enabled": true,
+    "description": "Lane Persistence Component - Save to MongoDB with idempotency",
+    "config": {
+      "maxRetries": 3,
+      "retryDelay": 5000,
+      "idempotencyKey": ["organization", "routeName"]
+    }
+  },
+  {
+    "_id": "lane-event",
+    "componentId": "lane-event",
+    "componentType": "STAGE",
+    "module": "LANE",
+    "brokerType": "RABBITMQ",
+    "queueName": "lane.event.queue",
+    "enabled": true,
+    "description": "Lane Event Component - Post-persistence event emission",
+    "config": {
+      "maxRetries": 3,
+      "retryDelay": 2000,
+      "eventTypes": ["LANE_CREATED", "LANE_UPDATED", "LANE_NO_CHANGE"]
+    }
+  }
+]

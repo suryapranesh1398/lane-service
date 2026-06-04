@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="diag-1">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="10" value="Lane Service – 5-Stage Pipeline Flow" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="10" width="1300" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="STAGE 1
+LaneIngestComponent" style="swimlane;startSize=30;fillColor=#00695C;fontColor=#ffffff;strokeColor=#004D40;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="300" height="800" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="Source Queue:
+lane.ingest.queue
+
+PRE:
+• Rule Engine selects pipeline
+  based on laneType, org, region
+
+PROCESS:
+• Create EntityTracking record
+• Stamp _pipelineId on payload
+• Record ingest timestamp
+
+POST:
+• Publish to lane.validation.queue" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#CFD8DC;fontColor=#263238;strokeColor=#90A4AE;" vertex="1" parent="1">
+          <mxGeometry x="60" y="110" width="260" height="700" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="STAGE 2
+LaneValidationComponent" style="swimlane;startSize=30;fillColor=#1565C0;fontColor=#ffffff;strokeColor=#0D47A1;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="355" y="60" width="300" height="800" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="Source Queue:
+lane.validation.queue
+
+Layer 1 – Schema Validation:
+• MetadataValidator
+  (required/type/length/regex)
+
+Layer 2 – Business Validation:
+• LaneValidationService
+  Org existence (OrgService)
+  Facility existence (FacilityService)
+  Country codes (CountryService)
+  Graceful degradation on timeout
+
+Layer 3 – Rule Engine:
+• MongoDB-configured rules
+  capacity constraints
+  operational rules
+
+FAIL: DLQ + VALIDATION_FAILED" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#CFD8DC;fontColor=#263238;strokeColor=#90A4AE;" vertex="1" parent="1">
+          <mxGeometry x="375" y="110" width="260" height="700" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="STAGE 3
+LaneEnrichComponent" style="swimlane;startSize=30;fillColor=#2E7D32;fontColor=#ffffff;strokeColor=#1B5E20;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="60" width="300" height="800" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="Source Queue:
+lane.enrichment.queue
+
+PROCESS:
+• Fetch facility operating hours
+• Compute transit options
+• Set allTransitOptions field
+  (injected into eligibility grid)
+• Apply enrichment rules:
+  SET_FIELD / SET_ATTRIBUTE
+• Calculate capacity utilization
+• Add carrier eligibility flags
+
+POST:
+• Publish to lane.persist.queue" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#CFD8DC;fontColor=#263238;strokeColor=#90A4AE;" vertex="1" parent="1">
+          <mxGeometry x="690" y="110" width="260" height="700" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="STAGE 4
+LanePersistentComponent" style="swimlane;startSize=30;fillColor=#E65100;fontColor=#ffffff;strokeColor=#BF360C;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="985" y="60" width="300" height="800" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="Source Queue:
+lane.persist.queue
+
+PROCESS:
+• Upsert Lane to MongoDB
+  (idempotent by laneCode+org)
+• Update EntityTracking
+• Set status = PERSISTED
+
+Grid Sync:
+• Send lane data to grid-service
+  via location_eligibility_grid update
+  (allTransitOptions per lane doc)
+
+POST:
+• Publish to lane.event.queue" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#CFD8DC;fontColor=#263238;strokeColor=#90A4AE;" vertex="1" parent="1">
+          <mxGeometry x="1005" y="110" width="260" height="700" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="STAGE 5
+LaneEventComponent" style="swimlane;startSize=30;fillColor=#4A148C;fontColor=#ffffff;strokeColor=#311B92;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="60" width="300" height="800" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="Source Queue:
+lane.event.queue
+
+PROCESS:
+• Emit lane-created/updated event
+• Notify grid-service
+  (update LocationEligibilityGrid)
+• Notify order-service if active
+• status → COMPLETED
+
+Terminal Stage" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#CFD8DC;fontColor=#263238;strokeColor=#90A4AE;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="110" width="260" height="700" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="lane.ingest.queue" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#4A148C;fontColor=#ffffff;strokeColor=#311B92;" vertex="1" parent="1">
+          <mxGeometry x="40" y="880" width="300" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="lane.validation.queue" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#4A148C;fontColor=#ffffff;strokeColor=#311B92;" vertex="1" parent="1">
+          <mxGeometry x="355" y="880" width="300" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="lane.enrichment.queue" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#4A148C;fontColor=#ffffff;strokeColor=#311B92;" vertex="1" parent="1">
+          <mxGeometry x="670" y="880" width="300" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value="lane.persist.queue" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#4A148C;fontColor=#ffffff;strokeColor=#311B92;" vertex="1" parent="1">
+          <mxGeometry x="985" y="880" width="300" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" value="lane.event.queue" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#4A148C;fontColor=#ffffff;strokeColor=#311B92;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="880" width="300" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="26" value="Dead Letter Queue
+(DLQ)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#B71C1C;fontColor=#ffffff;strokeColor=#7F0000;" vertex="1" parent="1">
+          <mxGeometry x="590" y="960" width="300" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="27" value="on failure" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#B71C1C;" edge="1" source="13" target="26" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="28" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#4A148C;" edge="1" source="11" target="13" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="29" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#4A148C;" edge="1" source="13" target="15" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="30" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#4A148C;" edge="1" source="15" target="17" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#4A148C;" edge="1" source="17" target="19" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

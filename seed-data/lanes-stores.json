@@ -1,0 +1,239 @@
+[
+  {
+    "_comment": "Store-001 (Atlanta, 30067) — Lane 1: Georgia core ZIP range 30000-31999. Within 300-mile radius.",
+    "laneId": "LN-STORE001-ORG001-01",
+    "facilityId": "Store-001",
+    "organizationId": "ORG-001",
+    "priority": 1,
+    "isActive": true,
+    "coverageType": "ZIP_RANGE",
+    "zipRangeStart": "30000",
+    "zipRangeEnd": "31999",
+    "zipPrefix": "30",
+    "location": {
+      "type": "Point",
+      "coordinates": [-84.5000, 33.9526]
+    },
+    "maxDistanceMiles": 100.0,
+    "transitOptions": [
+      {
+        "rank": 1,
+        "transitCode": "S1F1",
+        "carrier": "FEDEX",
+        "serviceLevel": "SAME",
+        "transitDays": 0,
+        "cost": 12.99,
+        "isActive": true,
+        "costPerMile": 0.10,
+        "costPerPound": 0.07
+      },
+      {
+        "rank": 2,
+        "transitCode": "S1F2",
+        "carrier": "FEDEX",
+        "serviceLevel": "1DAY",
+        "transitDays": 1,
+        "cost": 18.99,
+        "isActive": true,
+        "costPerMile": 0.14,
+        "costPerPound": 0.09
+      },
+      {
+        "rank": 3,
+        "transitCode": "S1U1",
+        "carrier": "UPS",
+        "serviceLevel": "GRND",
+        "transitDays": 2,
+        "cost": 7.99,
+        "isActive": true,
+        "costPerMile": 0.05,
+        "costPerPound": 0.04
+      }
+    ],
+    "createdDate": "2026-04-20T00:00:00",
+    "lastUpdated": "2026-04-20T00:00:00"
+  },
+  {
+    "_comment": "Store-001 (Atlanta, 30067) — Lane 2: Southeast extended (AL, TN, SC, NC). 100-300 mile radius.",
+    "laneId": "LN-STORE001-ORG001-02",
+    "facilityId": "Store-001",
+    "organizationId": "ORG-001",
+    "priority": 2,
+    "isActive": true,
+    "coverageType": "ZIP_RANGE",
+    "zipRangeStart": "35000",
+    "zipRangeEnd": "38999",
+    "zipPrefix": null,
+    "location": {
+      "type": "Point",
+      "coordinates": [-84.5000, 33.9526]
+    },
+    "maxDistanceMiles": 300.0,
+    "transitOptions": [
+      {
+        "rank": 1,
+        "transitCode": "S1F3",
+        "carrier": "FEDEX",
+        "serviceLevel": "2DAY",
+        "transitDays": 2,
+        "cost": 14.99,
+        "isActive": true,
+        "costPerMile": 0.08,
+        "costPerPound": 0.06
+      },
+      {
+        "rank": 2,
+        "transitCode": "S1U2",
+        "carrier": "UPS",
+        "serviceLevel": "GRND",
+        "transitDays": 3,
+        "cost": 9.99,
+        "isActive": true,
+        "costPerMile": 0.05,
+        "costPerPound": 0.04
+      }
+    ],
+    "createdDate": "2026-04-20T00:00:00",
+    "lastUpdated": "2026-04-20T00:00:00"
+  },
+  {
+    "_comment": "Store-001 (Atlanta, 30067) — Lane 3: South Carolina / North Carolina 29000-29999. 200-300 mile radius.",
+    "laneId": "LN-STORE001-ORG001-03",
+    "facilityId": "Store-001",
+    "organizationId": "ORG-001",
+    "priority": 3,
+    "isActive": true,
+    "coverageType": "ZIP_RANGE",
+    "zipRangeStart": "29000",
+    "zipRangeEnd": "29999",
+    "zipPrefix": "29",
+    "location": {
+      "type": "Point",
+      "coordinates": [-84.5000, 33.9526]
+    },
+    "maxDistanceMiles": 300.0,
+    "transitOptions": [
+      {
+        "rank": 1,
+        "transitCode": "S1F4",
+        "carrier": "FEDEX",
+        "serviceLevel": "2DAY",
+        "transitDays": 2,
+        "cost": 16.49,
+        "isActive": true,
+        "costPerMile": 0.09,
+        "costPerPound": 0.07
+      },
+      {
+        "rank": 2,
+        "transitCode": "S1U3",
+        "carrier": "UPS",
+        "serviceLevel": "GRND",
+        "transitDays": 3,
+        "cost": 10.99,
+        "isActive": true,
+        "costPerMile": 0.06,
+        "costPerPound": 0.05
+      }
+    ],
+    "createdDate": "2026-04-20T00:00:00",
+    "lastUpdated": "2026-04-20T00:00:00"
+  },
+  {
+    "_comment": "Store-002 (Dallas, 75202) — Lane 1: Dallas core 75000-75999. Within 50-mile radius.",
+    "laneId": "LN-STORE002-ORG001-01",
+    "facilityId": "Store-002",
+    "organizationId": "ORG-001",
+    "priority": 1,
+    "isActive": true,
+    "coverageType": "ZIP_RANGE",
+    "zipRangeStart": "75000",
+    "zipRangeEnd": "75999",
+    "zipPrefix": "75",
+    "location": {
+      "type": "Point",
+      "coordinates": [-96.8010, 32.7830]
+    },
+    "maxDistanceMiles": 50.0,
+    "transitOptions": [
+      {
+        "rank": 1,
+        "transitCode": "S2F1",
+        "carrier": "FEDEX",
+        "serviceLevel": "SAME",
+        "transitDays": 0,
+        "cost": 10.99,
+        "isActive": true,
+        "costPerMile": 0.10,
+        "costPerPound": 0.07
+      },
+      {
+        "rank": 2,
+        "transitCode": "S2F2",
+        "carrier": "FEDEX",
+        "serviceLevel": "1DAY",
+        "transitDays": 1,
+        "cost": 16.99,
+        "isActive": true,
+        "costPerMile": 0.13,
+        "costPerPound": 0.08
+      },
+      {
+        "rank": 3,
+        "transitCode": "S2U1",
+        "carrier": "UPS",
+        "serviceLevel": "GRND",
+        "transitDays": 2,
+        "cost": 6.99,
+        "isActive": true,
+        "costPerMile": 0.05,
+        "costPerPound": 0.04
+      }
+    ],
+    "createdDate": "2026-04-20T00:00:00",
+    "lastUpdated": "2026-04-20T00:00:00"
+  },
+  {
+    "_comment": "Store-002 (Dallas, 75202) — Lane 2: Fort Worth / DFW metro 76000-76999. 30-50 mile radius.",
+    "laneId": "LN-STORE002-ORG001-02",
+    "facilityId": "Store-002",
+    "organizationId": "ORG-001",
+    "priority": 2,
+    "isActive": true,
+    "coverageType": "ZIP_RANGE",
+    "zipRangeStart": "76000",
+    "zipRangeEnd": "76999",
+    "zipPrefix": "76",
+    "location": {
+      "type": "Point",
+      "coordinates": [-96.8010, 32.7830]
+    },
+    "maxDistanceMiles": 50.0,
+    "transitOptions": [
+      {
+        "rank": 1,
+        "transitCode": "S2F3",
+        "carrier": "FEDEX",
+        "serviceLevel": "1DAY",
+        "transitDays": 1,
+        "cost": 14.49,
+        "isActive": true,
+        "costPerMile": 0.12,
+        "costPerPound": 0.08
+      },
+      {
+        "rank": 2,
+        "transitCode": "S2U2",
+        "carrier": "UPS",
+        "serviceLevel": "GRND",
+        "transitDays": 2,
+        "cost": 8.49,
+        "isActive": true,
+        "costPerMile": 0.06,
+        "costPerPound": 0.04
+      }
+    ],
+    "createdDate": "2026-04-20T00:00:00",
+    "lastUpdated": "2026-04-20T00:00:00"
+  }
+]

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="diag-1">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="10" value="Lane Service – System Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="10" width="1250" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="CLIENT LAYER" style="swimlane;startSize=30;fillColor=#1565C0;fontColor=#ffffff;strokeColor=#0D47A1;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="1560" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="REST API Client
+POST/GET /api/lanes" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#1565C0;fontColor=#ffffff;strokeColor=#0D47A1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="75" width="400" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="RabbitMQ
+lane.ingest.queue" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#37474F;fontColor=#ffffff;strokeColor=#263238;" vertex="1" parent="1">
+          <mxGeometry x="570" y="75" width="400" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="Order Service
+Lane availability check" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#E65100;fontColor=#ffffff;strokeColor=#BF360C;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="75" width="400" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="LANE SERVICE (port 8082)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;strokeWidth=2;fontSize=11;fontStyle=1;verticalAlign=top;fontColor=#0D47A1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="190" width="1560" height="520" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="LaneController
+(REST)
+─────────────
+POST /api/lanes
+GET /api/lanes
+GET /api/lanes/{id}
+GET /api/lanes/facility/{id}
+PUT /api/lanes/{id}
+DELETE /api/lanes/{id}" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#1565C0;fontColor=#ffffff;strokeColor=#0D47A1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="220" width="310" height="400" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="LaneService
+(Business Logic)
+─────────────
+createLane()
+updateLane()
+validateCapacity()
+lookupByFacility()
+crossServiceCheck()" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#00695C;fontColor=#ffffff;strokeColor=#004D40;" vertex="1" parent="1">
+          <mxGeometry x="420" y="220" width="310" height="400" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="LaneIngestComponent
+(Pipeline Entry)
+─────────────
+Rule Engine:
+select pipeline
+by laneType/org
+Create EntityTracking
+Route → validation" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#E65100;fontColor=#ffffff;strokeColor=#BF360C;" vertex="1" parent="1">
+          <mxGeometry x="780" y="220" width="310" height="400" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="LaneValidationComponent
+(Pipeline Stage 2)
+─────────────
+Layer 1: Schema
+Layer 2: Business
+  org/facility/country
+  cross-service check
+Layer 3: Rule Engine" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#4A148C;fontColor=#ffffff;strokeColor=#311B92;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="220" width="380" height="400" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#1565C0;" edge="1" source="16" target="17" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="pipeline
+entry" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#1565C0;" edge="1" source="17" target="18" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="SEDA PIPELINE STAGES 3-5" style="swimlane;startSize=30;fillColor=#00695C;fontColor=#ffffff;strokeColor=#004D40;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="750" width="1560" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="LaneEnrichComponent
+(STAGE 3 – ENRICH)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#00695C;fontColor=#ffffff;strokeColor=#004D40;" vertex="1" parent="1">
+          <mxGeometry x="80" y="770" width="440" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value="LanePersistentComponent
+(STAGE 4 – PERSIST)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#00695C;fontColor=#ffffff;strokeColor=#004D40;" vertex="1" parent="1">
+          <mxGeometry x="575" y="770" width="440" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" value="LaneEventComponent
+(STAGE 5 – EVENTS)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#00695C;fontColor=#ffffff;strokeColor=#004D40;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="770" width="440" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="26" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#1565C0;" edge="1" source="23" target="24" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="27" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;strokeColor=#1565C0;" edge="1" source="24" target="25" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="28" value="INFRASTRUCTURE" style="swimlane;startSize=30;fillColor=#37474F;fontColor=#ffffff;strokeColor=#263238;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="920" width="1560" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="29" value="MongoDB
+lanes collection" style="shape=mxgraph.flowchart.database;whiteSpace=wrap;html=1;fillColor=#00695C;fontColor=#ffffff;strokeColor=#004D40;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="935" width="260" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="30" value="RabbitMQ
+Queues+DLQ" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#37474F;fontColor=#ffffff;strokeColor=#263238;" vertex="1" parent="1">
+          <mxGeometry x="370" y="935" width="260" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" value="Pipeline Framework" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#546E7A;fontColor=#ffffff;strokeColor=#37474F;" vertex="1" parent="1">
+          <mxGeometry x="660" y="935" width="260" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="32" value="Facility Service
+(HTTP/REST)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#00695C;fontColor=#ffffff;strokeColor=#004D40;" vertex="1" parent="1">
+          <mxGeometry x="950" y="935" width="260" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="33" value="Organization Svc
+(HTTP/REST)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#E65100;fontColor=#ffffff;strokeColor=#BF360C;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="935" width="260" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="34" value="POST" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="12" target="16" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="35" value="enqueue" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="13" target="18" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,91 @@
+[
+  {
+    "_id": "lane-service-rabbitmq-config",
+    "module": "LANE",
+    "brokerType": "RABBITMQ",
+    "enabled": true,
+    "description": "RabbitMQ broker configuration for lane-service",
+    "connectionConfig": {
+      "host": "${spring.rabbitmq.host:localhost}",
+      "port": "${spring.rabbitmq.port:5672}",
+      "username": "${spring.rabbitmq.username:guest}",
+      "password": "${spring.rabbitmq.password:guest}",
+      "virtualHost": "${spring.rabbitmq.virtual-host:/}"
+    },
+    "queues": [
+      {
+        "name": "lane.ingest.queue",
+        "durable": true,
+        "exclusive": false,
+        "autoDelete": false,
+        "arguments": {
+          "x-dead-letter-exchange": "lane.dlx",
+          "x-dead-letter-routing-key": "lane.dlq.queue"
+        }
+      },
+      {
+        "name": "lane.validation.queue",
+        "durable": true,
+        "exclusive": false,
+        "autoDelete": false,
+        "arguments": {
+          "x-dead-letter-exchange": "lane.dlx",
+          "x-dead-letter-routing-key": "lane.dlq.queue"
+        }
+      },
+      {
+        "name": "lane.enrich.queue",
+        "durable": true,
+        "exclusive": false,
+        "autoDelete": false,
+        "arguments": {
+          "x-dead-letter-exchange": "lane.dlx",
+          "x-dead-letter-routing-key": "lane.dlq.queue"
+        }
+      },
+      {
+        "name": "lane.save.queue",
+        "durable": true,
+        "exclusive": false,
+        "autoDelete": false,
+        "arguments": {
+          "x-dead-letter-exchange": "lane.dlx",
+          "x-dead-letter-routing-key": "lane.dlq.queue"
+        }
+      },
+      {
+        "name": "lane.event.queue",
+        "durable": true,
+        "exclusive": false,
+        "autoDelete": false,
+        "arguments": {
+          "x-dead-letter-exchange": "lane.dlx",
+          "x-dead-letter-routing-key": "lane.dlq.queue"
+        }
+      },
+      {
+        "name": "lane.dlq.queue",
+        "durable": true,
+        "exclusive": false,
+        "autoDelete": false,
+        "description": "Dead letter queue for failed lane messages"
+      }
+    ],
+    "exchanges": [
+      {
+        "name": "lane.dlx",
+        "type": "direct",
+        "durable": true,
+        "autoDelete": false,
+        "description": "Dead letter exchange for lane queues"
+      }
+    ],
+    "bindings": [
+      {
+        "queue": "lane.dlq.queue",
+        "exchange": "lane.dlx",
+        "routingKey": "lane.dlq.queue"
+      }
+    ]
+  }
+]
